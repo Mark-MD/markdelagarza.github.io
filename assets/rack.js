@@ -19,8 +19,8 @@
   }
   function draw(){
     x.clearRect(0,0,W,H);var g=Math.max(1,cw*.2),k,r,q,rows=Math.ceil(TOTAL/cols);
-    for(k=0;k<TOTAL;k++){r=rows-1-((k/cols)|0);q=k%cols;x.fillStyle=rank[k]<Math.min(shown,6500)?'#e4570f':rank[k]<shown?'#154a94':'#c6d0d5';x.fillRect(q*cw+g/2,r*ch+g/2,cw-g,ch-g)}
-    x.fillStyle='#154a94';x.fillRect(0,H-4,W,4);for(k=0;k<=8;k++)x.fillRect(Math.min(W-3,Math.round(k*cols/8)*cw-1.5),0,3,H);
+    for(k=0;k<TOTAL;k++){r=rows-1-((k/cols)|0);q=k%cols;x.fillStyle=rank[k]<Math.min(shown,6500)?'#5d7f9f':rank[k]<shown?'#c65a26':'#cdd6da';x.fillRect(q*cw+g/2,r*ch+g/2,cw-g,ch-g)}
+    x.fillStyle='#1d3a5c';x.fillRect(0,H-4,W,4);for(k=0;k<=8;k++)x.fillRect(Math.min(W-3,Math.round(k*cols/8)*cw-1.5),0,3,H);
   }
   function go(n,ms){
     cancelAnimationFrame(raf);var from=shown,t0=0;
