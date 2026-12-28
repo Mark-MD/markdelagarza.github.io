@@ -10,8 +10,11 @@
     order.sort(function(m,n){return m[1]-n[1]});rank=new Uint16Array(TOTAL);order.forEach(function(v,k){rank[v[0]]=k});
   }
   function size(){
-    W=c.parentNode.clientWidth;var target=W<600?0.98:W<1000?0.5:0.3;
-    cols=Math.round(Math.sqrt(TOTAL/target));rowsN=Math.floor(TOTAL/cols);cols=Math.ceil(TOTAL/rowsN);cw=W/cols;ch=cw;H=Math.ceil(Math.ceil(TOTAL/cols)*ch)+4;
+    W=c.parentNode.clientWidth;
+    // On wide screens, leave room below the rack for the count and buttons. Column counts divide 9,800 evenly, so every row is full.
+    var top=c.getBoundingClientRect().top+scrollY,want=W<600?0.98:W<1000?0.5:Math.max(0.12,Math.min(0.3,(innerHeight-top-96)/W)),best=1e9;
+    [98,100,140,175,196,200,245,280].forEach(function(n){var d=Math.abs(TOTAL/n/n-want);if(d<best){best=d;cols=n}});
+    rowsN=TOTAL/cols;cw=W/cols;ch=cw;H=Math.ceil(Math.ceil(TOTAL/cols)*ch)+4;
     var d=Math.min(devicePixelRatio||1,2);c.width=W*d;c.height=H*d;c.style.height=H+'px';x.setTransform(d,0,0,d,0,0);build();draw();
   }
   function draw(){
