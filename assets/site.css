@@ -79,3 +79,4 @@ th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);text-align:ri
 @media(max-width:820px){.optix .top2,.said{grid-template-columns:minmax(0,1fr)}.does{grid-template-columns:1fr 1fr}.shot{margin-inline:calc(var(--pad)*-1);border-inline:0}body{font-size:17px}.lede,.split,.prog article,.fix{grid-template-columns:minmax(0,1fr)}.now{grid-template-columns:minmax(0,1fr)}.now img{width:170px}.jobs li{grid-template-columns:minmax(0,1fr)}.dots{grid-template-columns:repeat(20,1fr)}.months{height:220px}.months div,.mlab{font-size:11px}.seg{width:100%}.seg button{flex:1;padding:14px 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.rack,.acts,.top nav{display:none}}
+@media(max-width:820px){.rack{display:flex;flex-direction:column-reverse}.rackbar{padding:0 var(--pad) 18px}}
